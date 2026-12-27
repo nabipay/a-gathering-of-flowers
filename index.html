@@ -1,4 +1,4 @@
- <!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -6,9 +6,7 @@
 <title>A Gathering of Flowers</title>
 
 <style>
-  * {
-    box-sizing: border-box;
-  }
+  * { box-sizing: border-box; }
 
   body {
     margin: 0;
@@ -51,14 +49,12 @@
   nav a {
     display: inline-block;
     margin: 5px 18px;
-    color: #392b21;
     text-decoration: none;
   }
 
-  a:hover {
-    color: #8b3434;
-    text-decoration: underline;
-  }
+  a { color: #392b21; }
+
+  a:hover { color: #8b3434; }
 
   main {
     max-width: 800px;
@@ -66,10 +62,11 @@
     padding: 0 25px;
   }
 
+  section { margin-bottom: 45px; }
+
   .introduction {
     text-align: center;
     font-size: 19px;
-    margin-bottom: 50px;
   }
 
   h2 {
@@ -80,21 +77,26 @@
   }
 
   .passage {
-    padding: 22px 0;
-    border-bottom: 1px solid #d9cdb7;
+    padding: 22px;
+    border: 1px solid #cbbda3;
+    background: #faf6eb;
   }
 
   .play {
     color: #806b51;
-    font-size: 14px;
+    font-size: 13px;
     letter-spacing: 2px;
     text-transform: uppercase;
   }
 
   .passage h3 {
-    font-size: 23px;
+    font-size: 27px;
     font-weight: normal;
-    margin: 5px 0;
+    margin: 8px 0;
+  }
+
+  .passage h3 a {
+    text-decoration: none;
   }
 
   .theme {
@@ -147,40 +149,37 @@
     <h2>From the Collection</h2>
 
     <article class="passage">
-      <div class="play">Macbeth</div>
-      <h3>Tomorrow, and tomorrow, and tomorrow</h3>
-      <div class="theme">Time and mortality</div>
-    </article>
+      <div class="play">
+        Henry IV, Part 1 · Act V, Scene i
+      </div>
 
-    <article class="passage">
-      <div class="play">Richard II</div>
-      <h3>This royal throne of kings</h3>
-      <div class="theme">England and identity</div>
-    </article>
+      <h3>
+        <a href="honour.html">What Is Honour?</a>
+      </h3>
 
-    <article class="passage">
-      <div class="play">Henry IV, Part 1</div>
-      <h3>What is honour? A word.</h3>
-      <div class="theme">Honour and human folly</div>
-    </article>
+      <p>Sir John Falstaff</p>
 
-    <article class="passage">
-      <div class="play">Hamlet</div>
-      <h3>Alas, poor Yorick!</h3>
-      <div class="theme">Death and remembrance</div>
+      <p class="theme">
+        Honour · War · Human Folly
+      </p>
+
+      <a href="honour.html">Read the passage →</a>
     </article>
   </section>
 
   <section id="plays">
     <h2>The Plays</h2>
-    <p>Richard II · Henry IV · Macbeth · Hamlet</p>
+    <p>
+      <a href="honour.html">Henry IV, Part 1</a>
+    </p>
   </section>
 
   <section id="themes">
     <h2>Themes</h2>
     <p>
-      Kingship · Honour · Love · Mortality ·
-      Identity · Human Folly
+      <a href="honour.html">Honour</a> ·
+      <a href="honour.html">War</a> ·
+      <a href="honour.html">Human Folly</a>
     </p>
   </section>
 
