@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What's in a Name? | A Gathering of Flowers</title>
+
+<style>
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    background: #f5efdf;
+    color: #392b21;
+    font-family: Georgia, 'Times New Roman', serif;
+    line-height: 1.85;
+  }
+
+  header {
+    text-align: center;
+    padding: 45px 20px 30px;
+    border-bottom: 1px solid #cbbda3;
+  }
+
+  .ornament {
+    font-size: 38px;
+    color: #8b7954;
+  }
+
+  h1 {
+    font-size: clamp(35px, 6vw, 48px);
+    font-weight: normal;
+    line-height: 1.2;
+    margin: 15px 0;
+  }
+
+  .subtitle {
+    font-size: 19px;
+    font-style: italic;
+    color: #806b51;
+  }
+
+  .metadata {
+    color: #806b51;
+    font-size: 15px;
+  }
+
+  a { color: #806b51; }
+
+  a:hover { color: #8b3434; }
+
+  main {
+    max-width: 1120px;
+    padding: 0 25px;
+    margin: 40px auto;
+    font-size: 18px;
+  }
+
+  section { margin-bottom: 40px; }
+
+  h2 {
+    font-weight: normal;
+    font-size: 26px;
+    border-bottom: 1px solid #cbbda3;
+    padding-bottom: 8px;
+  }
+
+  blockquote {
+    margin: 20px 0;
+    padding: 28px;
+    background: #faf6eb;
+    border-left: 3px solid #a28a60;
+    font-size: 21px;
+  }
+
+  .speaker {
+    color: #806b51;
+    font-size: 13px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  main > section:not(.passage-section),
+  main > .themes {
+    max-width: 750px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .parallel-passage {
+    margin: 12px 0 20px;
+    border: 1px solid #cbbda3;
+  }
+
+  .parallel-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    border-bottom: 1px solid #cbbda3;
+  }
+
+  .parallel-pair:last-child { border-bottom: 0; }
+
+  .parallel-original,
+  .parallel-modern {
+    padding: 22px;
+    margin: 0;
+    overflow-wrap: break-word;
+  }
+
+  .parallel-original {
+    background: #faf6eb;
+    font-size: 20px;
+    border-left: 3px solid #a28a60;
+  }
+
+  .parallel-modern {
+    background: #f5efdf;
+    font-size: 18px;
+    border-left: 1px solid #cbbda3;
+  }
+
+  .parallel-label {
+    font-size: 12px;
+    color: #806b51;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .parallel-pair:not(:first-child) .parallel-label { display: none; }
+
+  .parallel-pair p { margin: 0; }
+
+  .parallel-pair .speaker { margin-bottom: 10px; }
+
+  .verse-line {
+    display: block;
+    padding-left: 0.9em;
+    text-indent: -0.9em;
+  }
+
+  @media (max-width: 640px) {
+    main { padding: 0 18px; }
+    .parallel-pair { grid-template-columns: minmax(0, 1fr); }
+    .parallel-original, .parallel-modern { padding: 18px; }
+    .parallel-modern { border-left: 0; border-top: 1px solid #cbbda3; }
+    .parallel-pair:not(:first-child) .parallel-label { display: block; }
+  }
+
+  .source {
+    font-size: 14px;
+    color: #806b51;
+  }
+
+  .themes {
+    font-style: italic;
+    color: #806b51;
+  }
+
+  footer {
+    text-align: center;
+    padding: 35px 20px;
+    border-top: 1px solid #cbbda3;
+    color: #806b51;
+  }
+</style>
+</head>
+
+<body>
+
+<header>
+  <a href="index.html">A Gathering of Flowers</a>
+
+  <div class="ornament">❦</div>
+
+  <h1>What's in a Name?</h1>
+
+  <div class="subtitle">William Shakespeare</div>
+
+  <p>
+    <em>Romeo and Juliet</em><br>
+    Act II, Scene ii
+  </p>
+
+</header>
+
+<main>
+  <section class="passage-section">
+    <h2>The Passage</h2>
+
+    <div class="parallel-passage">
+      <div class="parallel-pair">
+        <blockquote class="parallel-original">
+          <div class="parallel-label">Shakespeare's Text</div>
+          <div class="speaker">Juliet</div>
+          <p class="verse">
+            <span class="verse-line">O Romeo, Romeo, wherefore art thou Romeo?</span>
+            <span class="verse-line">Deny thy father and refuse thy name,</span>
+            <span class="verse-line">Or, if thou wilt not, be but sworn my love,</span>
+            <span class="verse-line">And I’ll no longer be a Capulet.</span>
+          </p>
+        </blockquote>
+        <div class="parallel-modern">
+          <div class="parallel-label">Modern English</div>
+          <div class="speaker">Juliet</div>
+          <p>Oh, Romeo, Romeo, why must you be Romeo? Renounce your father and give up your family name. Or, if you will not, just swear that you love me, and I will no longer be a Capulet.</p>
+        </div>
+      </div>
+      <div class="parallel-pair">
+        <blockquote class="parallel-original">
+          <div class="parallel-label">Shakespeare's Text</div>
+          <div class="speaker">Romeo <em>(aside)</em></div>
+          <p class="verse">
+            <span class="verse-line">Shall I hear more, or shall I speak at this?</span>
+          </p>
+        </blockquote>
+        <div class="parallel-modern">
+          <div class="parallel-label">Modern English</div>
+          <div class="speaker">Romeo <em>(aside)</em></div>
+          <p>Should I listen a little longer, or should I speak now?</p>
+        </div>
+      </div>
+      <div class="parallel-pair">
+        <blockquote class="parallel-original">
+          <div class="parallel-label">Shakespeare's Text</div>
+          <div class="speaker">Juliet</div>
+          <p class="verse">
+            <span class="verse-line">’Tis but thy name that is my enemy.</span>
+            <span class="verse-line">Thou art thyself, though not a Montague.</span>
+            <span class="verse-line">What’s Montague? It is nor hand, nor foot,</span>
+            <span class="verse-line">Nor arm, nor face. O, be some other name</span>
+            <span class="verse-line">Belonging to a man.</span>
+          </p>
+        </blockquote>
+        <div class="parallel-modern">
+          <div class="parallel-label">Modern English</div>
+          <div class="speaker">Juliet</div>
+          <p>It is only your name that is my enemy. You would still be yourself even if you were not a Montague. What is a Montague? It is neither a hand, nor a foot, nor an arm, nor a face. Oh, have some other name that a man might bear.</p>
+        </div>
+      </div>
+      <div class="parallel-pair">
+        <blockquote class="parallel-original">
+          <div class="parallel-label">Shakespeare's Text</div>
+          <p class="verse">
+            <span class="verse-line">What’s in a name? That which we call a rose</span>
+            <span class="verse-line">By any other word would smell as sweet.</span>
+            <span class="verse-line">So Romeo would, were he not Romeo called,</span>
+            <span class="verse-line">Retain that dear perfection which he owes</span>
+            <span class="verse-line">Without that title. Romeo, doff thy name,</span>
+            <span class="verse-line">And, for thy name, which is no part of thee,</span>
+            <span class="verse-line">Take all myself.</span>
+          </p>
+        </blockquote>
+        <div class="parallel-modern">
+          <div class="parallel-label">Modern English</div>
+          <p>What does a name really matter? The flower we call a rose would smell just as sweet if we called it something else. In the same way, Romeo would retain all the wonderful qualities he possesses even if he were no longer called Romeo. Romeo, give up your name, which is not a part of who you are, and in exchange for it, take all of me.</p>
+        </div>
+      </div>
+    </div>
+
+    <p class="source">
+      William Shakespeare, <em>Romeo and Juliet</em>,
+      Act II, Scene ii.
+      Source:
+      <a href="https://www.folger.edu/explore/shakespeares-works/romeo-and-juliet/read/2/2/">Folger Shakespeare Library</a>.
+    </p>
+  </section>
+
+  <section>
+    <h2>Why I Chose This Passage</h2>
+
+    <p>On my very first day of Economics 101 at university in Tehran, my professor called me Babak instead of Papak. When I corrected the pronunciation of my name, he responded by quoting Juliet's famous lines about the rose.</p>
+
+    <p>At the time, I scarcely knew the story of <em>Romeo and Juliet</em>, yet I could already appreciate the extraordinary beauty of Shakespeare's words.</p>
+
+    <p>That brief encounter opened a door to the world of Shakespeare. Although many years would pass before I truly began exploring that world, the beauty of those words has remained with me ever since.</p>
+
+    <p>I can think of no more fitting flower with which to begin this anthology.</p>
+  </section>
+
+  <section>
+    <h2>The Setting</h2>
+
+    <p>The play takes place in Verona, Italy, where two prominent families, the Montagues and the Capulets, are entangled in a longstanding and violent feud. Their hatred runs so deep that even an encounter between members of the opposing households can erupt into bloodshed.</p>
+
+    <p>Romeo Montague and Juliet Capulet meet at a feast hosted by Juliet's family and fall in love, only to discover that they belong to opposing households. Their love is forbidden, and even being seen together could have deadly consequences.</p>
+
+    <p>Later that night, Romeo risks his life by secretly entering the Capulets' orchard, where he overhears Juliet expressing her feelings, unaware of his presence.</p>
+  </section>
+
+  <section>
+    <h2>Reflections</h2>
+
+    <p>What separates these two young lovers is neither their character nor anything they have done to one another, but simply the families into which they were born.</p>
+
+    <p>When Juliet asks, “Wherefore art thou Romeo?”, she is questioning the very grounds of their supposed enmity. Why should a name, something neither of them chose, determine whom they are permitted to love?</p>
+
+    <p>More than four centuries later, Juliet's question remains profoundly relevant. How often do we inherit prejudices and hostilities based on nationality, religion, ethnicity, or family name, rather than judging individuals by their character and actions?</p>
+
+    <p>Through the simple image of a rose, Shakespeare challenges us to distinguish between who we are and the labels by which we are known.</p>
+  </section>
+
+  <p class="themes">
+    Themes: Love · Identity · Prejudice · Family
+  </p>
+
+</main>
+
+<footer>
+  <div class="ornament">❦</div>
+  <a href="index.html">Return to the garden</a>
+</footer>
+
+</body>
+</html>
