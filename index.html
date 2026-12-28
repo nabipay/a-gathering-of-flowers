@@ -124,6 +124,34 @@
     font-style: italic;
   }
 
+  .play-group {
+    border-bottom: 1px solid #cbbda3;
+    padding: 10px 0;
+  }
+
+  .play-group summary {
+    cursor: pointer;
+    font-size: 21px;
+    padding: 4px 0;
+  }
+
+  .play-group summary:hover {
+    color: #8b3434;
+  }
+
+  .play-group summary::marker {
+    color: #8b7954;
+  }
+
+  .play-group ul {
+    margin: 6px 0 12px;
+    padding-left: 32px;
+  }
+
+  .play-group li {
+    padding: 3px 0;
+  }
+
   footer {
     text-align: center;
     padding: 40px 20px;
@@ -189,6 +217,24 @@
 
       <a href="rose.html">Read the passage →</a>
     </article>
+  </section>
+
+  <section id="plays">
+    <h2>The Plays</h2>
+
+    <details class="play-group">
+      <summary>Romeo and Juliet</summary>
+      <ul>
+        <li><a href="rose.html">What's in a Name?</a></li>
+      </ul>
+    </details>
+
+    <details class="play-group">
+      <summary>Henry IV, Part 1</summary>
+      <ul>
+        <li><a href="honour.html">What Is Honour?</a></li>
+      </ul>
+    </details>
   </section>
 
 </main>
