@@ -56,6 +56,22 @@
     text-decoration: none;
   }
 
+  nav a[aria-current="page"] {
+    color: #806b51;
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+
+  .about-copy {
+    font-size: 19px;
+  }
+
+  .signature {
+    margin-top: 28px;
+    font-style: italic;
+    color: #806b51;
+  }
+
   a { color: #392b21; }
 
   a:hover { color: #8b3434; }
@@ -126,18 +142,16 @@
     A Personal Shakespeare Anthology
   </div>
 
-   <div class="byline">
+  <div class="byline">
     Collected and annotated by Papak Nabipay
   </div>
-
- 
 </header>
 
-<nav>
-  <a href="#home">Home</a>
-  <a href="#plays">The Plays</a>
-  <a href="#passages">Passages</a>
-  <a href="#themes">Themes</a>
+<nav aria-label="Main navigation">
+  <a href="index.html" aria-current="page">Home</a>
+  <a href="bouquet.html">The Bouquet</a>
+  <a href="sonnets.html">Sonnets</a>
+  <a href="about.html">About</a>
 </nav>
 
 <main>
@@ -155,8 +169,8 @@
     </p>
   </section>
 
-  <section id="passages">
-    <h2>From the Collection</h2>
+  <section id="latest-bloom">
+    <h2>The Latest Bloom</h2>
 
     <article class="passage">
       <div class="play">
@@ -175,22 +189,6 @@
 
       <a href="honour.html">Read the passage →</a>
     </article>
-  </section>
-
-  <section id="plays">
-    <h2>The Plays</h2>
-    <p>
-      <a href="honour.html">Henry IV, Part 1</a>
-    </p>
-  </section>
-
-  <section id="themes">
-    <h2>Themes</h2>
-    <p>
-      <a href="honour.html">Honour</a> ·
-      <a href="honour.html">War</a> ·
-      <a href="honour.html">Human Folly</a>
-    </p>
   </section>
 
 </main>
