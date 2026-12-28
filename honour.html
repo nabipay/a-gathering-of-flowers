@@ -50,7 +50,7 @@
   a:hover { color: #8b3434; }
 
   main {
-    max-width: 800px;
+    max-width: 1000px;
     padding: 0 25px;
     margin: 40px auto;
     font-size: 18px;
@@ -80,12 +80,64 @@
     text-transform: uppercase;
   }
 
-  dt {
-    font-weight: bold;
-    margin-top: 13px;
+  main > section:not(.passage-section),
+  main > .themes {
+    max-width: 750px;
+    margin-left: auto;
+    margin-right: auto;
   }
 
-  dd { margin-left: 0; }
+  .parallel-passage {
+    margin: 12px 0 20px;
+    border: 1px solid #cbbda3;
+  }
+
+  .parallel-pair {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    border-bottom: 1px solid #cbbda3;
+  }
+
+  .parallel-pair:last-child { border-bottom: 0; }
+
+  .parallel-original,
+  .parallel-modern {
+    padding: 22px;
+    margin: 0;
+    overflow-wrap: break-word;
+  }
+
+  .parallel-original {
+    background: #faf6eb;
+    font-size: 20px;
+    border-left: 3px solid #a28a60;
+  }
+
+  .parallel-modern {
+    background: #f5efdf;
+    font-size: 18px;
+    border-left: 1px solid #cbbda3;
+  }
+
+  .parallel-label {
+    font-size: 12px;
+    color: #806b51;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+  }
+
+  .parallel-pair:not(:first-child) .parallel-label { display: none; }
+
+  .parallel-pair p { margin: 0; }
+
+  @media (max-width: 640px) {
+    main { padding: 0 18px; }
+    .parallel-pair { grid-template-columns: minmax(0, 1fr); }
+    .parallel-original, .parallel-modern { padding: 18px; }
+    .parallel-modern { border-left: 0; border-top: 1px solid #cbbda3; }
+    .parallel-pair:not(:first-child) .parallel-label { display: block; }
+  }
 
   .source {
     font-size: 14px;
@@ -132,44 +184,52 @@
 </header>
 
 <main>
-  <section>
+  <section class="passage-section">
     <h2>The Passage</h2>
 
-    <blockquote>
-      <div class="speaker">Falstaff</div>
-
-      <p>
-        ’Tis not due yet. I would be loath to pay
-        him before his day. What need I be so
-        forward with him that calls not on me?
-        Well, ’tis no matter. Honour pricks me on.
-        Yea, but how if honour prick me off when
-        I come on? How then?
-      </p>
-
-      <p>
-        Can honour set to a leg? No. Or an arm?
-        No. Or take away the grief of a wound?
-        No. Honour hath no skill in surgery,
-        then? No.
-      </p>
-
-      <p>
-        What is honour? A word. What is in that
-        word honour? What is that honour? Air.
-        A trim reckoning. Who hath it? He that
-        died o’ Wednesday. Doth he feel it? No.
-        Doth he hear it? No. ’Tis insensible,
-        then? Yea, to the dead.
-      </p>
-
-      <p>
-        But will it not live with the living?
-        No. Why? Detraction will not suffer it.
-        Therefore, I’ll none of it. Honour is
-        a mere scutcheon. And so ends my catechism.
-      </p>
-    </blockquote>
+    <div class="speaker">Falstaff</div>
+    <div class="parallel-passage">
+      <div class="parallel-pair">
+        <blockquote class="parallel-original">
+          <div class="parallel-label">Shakespeare's Text</div>
+          <p>’Tis not due yet. I would be loath to pay him before his day. What need I be so forward with him that calls not on me? Well, ’tis no matter. Honour pricks me on. Yea, but how if honour prick me off when I come on? How then?</p>
+        </blockquote>
+        <div class="parallel-modern">
+          <div class="parallel-label">Modern English</div>
+          <p>My death is not due yet. I would rather not pay God before the appointed day. Why should I be so eager to meet him when he has not called for me? Well, never mind. Honour urges me forward, but what if honour gets me killed just as I enter the battle? What then?</p>
+        </div>
+      </div>
+      <div class="parallel-pair">
+        <blockquote class="parallel-original">
+          <div class="parallel-label">Shakespeare's Text</div>
+          <p>Can honour set to a leg? No. Or an arm? No. Or take away the grief of a wound? No. Honour hath no skill in surgery, then? No.</p>
+        </blockquote>
+        <div class="parallel-modern">
+          <div class="parallel-label">Modern English</div>
+          <p>Can honour mend an injured leg? No. Or an arm? No. Or relieve the pain of a wound? No. So honour knows nothing about surgery? No.</p>
+        </div>
+      </div>
+      <div class="parallel-pair">
+        <blockquote class="parallel-original">
+          <div class="parallel-label">Shakespeare's Text</div>
+          <p>What is honour? A word. What is in that word honour? What is that honour? Air. A trim reckoning. Who hath it? He that died o’ Wednesday. Doth he feel it? No. Doth he hear it? No. ’Tis insensible, then? Yea, to the dead.</p>
+        </blockquote>
+        <div class="parallel-modern">
+          <div class="parallel-label">Modern English</div>
+          <p>What is honour? A word. What does that word contain? What is honour itself? Nothing but air. A fine bargain! Who possesses it? The man who died on Wednesday. Can he feel it? No. Can he hear it? No. So it cannot be perceived? Not by the dead.</p>
+        </div>
+      </div>
+      <div class="parallel-pair">
+        <blockquote class="parallel-original">
+          <div class="parallel-label">Shakespeare's Text</div>
+          <p>But will it not live with the living? No. Why? Detraction will not suffer it. Therefore, I’ll none of it. Honour is a mere scutcheon. And so ends my catechism.</p>
+        </blockquote>
+        <div class="parallel-modern">
+          <div class="parallel-label">Modern English</div>
+          <p>But will honour not live on among the living? No. Why? Because slander will destroy it. So I want none of it. Honour is nothing more than a heraldic emblem. And that concludes my lesson in questions and answers.</p>
+        </div>
+      </div>
+    </div>
 
     <p class="source">
       William Shakespeare, Henry IV, Part 1,
@@ -252,65 +312,6 @@
       See also
       <a href="https://www.folger.edu/explore/shakespeares-works/henry-iv-part-1/read/4/2/">Act IV, Scene ii</a>
       for Falstaff's recruitment of soldiers.
-    </p>
-  </section>
-
-  <section>
-    <h2>A Glossary</h2>
-
-    <dl>
-      <dt>Loath</dt>
-      <dd>Reluctant or unwilling.</dd>
-
-      <dt>Pricks me on</dt>
-      <dd>Urges or spurs me forward.</dd>
-
-      <dt>Set to a leg</dt>
-      <dd>Repair or restore an injured leg.</dd>
-
-      <dt>Grief</dt>
-      <dd>Physical pain or suffering.</dd>
-
-      <dt>A trim reckoning</dt>
-      <dd>A fine calculation, said sarcastically.</dd>
-
-      <dt>Detraction</dt>
-      <dd>Slander or criticism that diminishes
-      someone's reputation.</dd>
-
-      <dt>Scutcheon</dt>
-      <dd>A heraldic shield or coat of arms,
-      sometimes displayed at a funeral.</dd>
-
-      <dt>Catechism</dt>
-      <dd>A method of instruction through a
-      series of questions and answers.</dd>
-    </dl>
-  </section>
-
-  <section>
-    <h2>In Modern English</h2>
-
-    <p>
-      My death is not due yet, so why should I
-      hurry to meet it? Honour urges me into
-      battle, but what if pursuing honour gets
-      me killed?
-    </p>
-
-    <p>
-      Can honour repair a broken limb or relieve
-      the pain of a wound? No. What, then, is
-      honour? Merely a word, nothing more than air.
-    </p>
-
-    <p>
-      A dead man may possess honour, but he
-      cannot feel or hear it. Even among the
-      living, reputation can be destroyed by
-      the criticism of others. So I want none
-      of it. Honour is merely an emblem.
-      That concludes my lesson.
     </p>
   </section>
 
