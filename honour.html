@@ -275,6 +275,33 @@
   .home-link:hover, .home-link:focus-visible { color: #886525; }
   .home-link:focus-visible { outline-color: #886525; }
   @media (prefers-reduced-motion: reduce) { .home-link { transition: none; } }
+
+  /* Illustrated reading sections */
+  .reading-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    flex: 0 1 145px;
+    min-width: 0;
+    line-height: 1.3;
+    text-align: center;
+    transition: color .18s ease, background-color .18s ease;
+  }
+  .reading-icon { width: 26px; height: 26px; display: block; flex-shrink: 0; }
+  .reading-tab:hover, .reading-tab:focus-visible { color: #886525; }
+  .reading-tab[aria-selected="true"]:hover,
+  .reading-tab[aria-selected="true"]:focus-visible { color: #ead29a; }
+  .reading-tab:focus-visible { outline-color: #886525; }
+  h1, header p em { color: #30465c; font-weight: bold; }
+  @media (max-width: 480px) {
+    .reading-tab { flex: 0 1 23%; font-size: 13px; padding: 7px 3px; }
+    .reading-icon { width: 23px; height: 23px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .reading-tab { transition: none; }
+  }
 </style>
 </head>
 
@@ -298,10 +325,10 @@
 
 <main>
   <div class="reading-tabs" role="tablist" aria-label="Reading sections" hidden>
-    <button class="reading-tab" type="button" id="tab-passage" role="tab" aria-controls="panel-passage" aria-selected="true" tabindex="0">The Passage</button>
-    <button class="reading-tab" type="button" id="tab-why" role="tab" aria-controls="panel-why" aria-selected="false" tabindex="-1">Why I Chose It</button>
-    <button class="reading-tab" type="button" id="tab-setting" role="tab" aria-controls="panel-setting" aria-selected="false" tabindex="-1">The Setting</button>
-    <button class="reading-tab" type="button" id="tab-reflections" role="tab" aria-controls="panel-reflections" aria-selected="false" tabindex="-1">Reflections</button>
+    <button class="reading-tab" type="button" id="tab-passage" role="tab" aria-controls="panel-passage" aria-selected="true" tabindex="0"><svg class="reading-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 6c-3-2.5-6-2.6-10-1v14c4-1.5 7-1.5 10 1 3-2.5 6-2.5 10-1V5c-4-1.6-7-1.5-10 1ZM12 6v14"/></svg><span class="reading-label">The Passage</span></button>
+    <button class="reading-tab" type="button" id="tab-why" role="tab" aria-controls="panel-why" aria-selected="false" tabindex="-1"><svg class="reading-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 21 3.7 12.7C-1 7.9 5.8 1.8 10.4 6.4L12 8l1.6-1.6C18.2 1.8 25 7.9 20.3 12.7Z"/></svg><span class="reading-label">Why I Chose It</span></button>
+    <button class="reading-tab" type="button" id="tab-setting" role="tab" aria-controls="panel-setting" aria-selected="false" tabindex="-1"><svg class="reading-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m2 8 10-5 10 5H2Zm1 13h18M3 18h18M5 9.5v7m5-7v7m4-7v7m5-7v7"/></svg><span class="reading-label">The Setting</span></button>
+    <button class="reading-tab" type="button" id="tab-reflections" role="tab" aria-controls="panel-reflections" aria-selected="false" tabindex="-1"><svg class="reading-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 21 17 7M6 18l1-6L17 3c1.8-1.4 4.5.5 3 2.8L13 15l-7 3ZM10 14l6 .1M13 10l5-.4"/></svg><span class="reading-label">Reflections</span></button>
   </div>
 
   <section class="reading-panel passage-section" id="panel-passage" role="tabpanel" aria-labelledby="tab-passage" tabindex="0">
