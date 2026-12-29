@@ -179,6 +179,55 @@
   .blue { color: #345b85; }
   .turning-point { color: #392b21; }
 
+  /* The reader can switch between the text and its commentary. */
+  .reading-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: #f5efdf;
+    border-bottom: 1px solid #cbbda3;
+    padding: 12px 0;
+    margin: 0 0 28px;
+  }
+
+  .reading-tabs[hidden],
+  .reading-panel[hidden] { display: none; }
+
+  .reading-tab {
+    font: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    color: #30465c;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: transparent;
+    padding: 9px 14px;
+    cursor: pointer;
+  }
+
+  .reading-tab:hover {
+    background: #e8ebdf;
+  }
+
+  .reading-tab[aria-selected="true"] {
+    background: #30465c;
+    color: #faf6eb;
+  }
+
+  .reading-tab:focus-visible {
+    outline: 2px solid #30465c;
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 640px) {
+    .reading-tabs { gap: 4px; padding: 9px 0; }
+    .reading-tab { font-size: 14px; padding: 7px 10px; }
+  }
+
   .source {
     font-size: 16px;
     color: #30465c;
@@ -221,7 +270,12 @@
 </header>
 
 <main>
-  <section class="passage-section">
+  <div class="reading-tabs" role="tablist" aria-label="Reading sections" hidden>
+    <button class="reading-tab" type="button" id="tab-sonnet" role="tab" aria-controls="panel-sonnet" aria-selected="true" tabindex="0">The Sonnet</button>
+    <button class="reading-tab" type="button" id="tab-reflections" role="tab" aria-controls="panel-reflections" aria-selected="false" tabindex="-1">Reflections</button>
+  </div>
+
+  <section class="reading-panel passage-section" id="panel-sonnet" role="tabpanel" aria-labelledby="tab-sonnet" tabindex="0">
     <h2>The Sonnet</h2>
 
     <div class="parallel-passage">
@@ -291,7 +345,7 @@
     </p>
   </section>
 
-  <section>
+  <section class="reading-panel" id="panel-reflections" role="tabpanel" aria-labelledby="tab-reflections" tabindex="0">
     <h2>Reflections</h2>
 
     <p>The sonnet opens with a portrait of a man overwhelmed by loneliness, envy and despair. He feels rejected by society and abandoned by fortune. Even heaven appears indifferent to his suffering.</p>
@@ -311,15 +365,56 @@
     <p>What astonishes me is that Shakespeare needed only fourteen lines to describe an emotional journey that any human being, in any century, could recognise.</p>
 
     <p>Four hundred years, countless generations, empires risen and fallen — and still a lark ascending into the morning sky can move us.</p>
-  </section>
 
-  <p class="themes">Themes: Love · Despair · Envy · Gratitude</p>
+    <p class="themes">Themes: Love · Despair · Envy · Gratitude</p>
+  </section>
 </main>
 
 <footer>
   <div class="ornament">❦</div>
   <a href="index.html">Return to the garden</a>
 </footer>
+
+<script>
+(function () {
+  const tablist = document.querySelector('.reading-tabs');
+  if (!tablist) return;
+  const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+  if (!tabs.length) return;
+
+  function activate(tab, moveFocus, scrollToTop) {
+    tabs.forEach(function (item) {
+      const active = item === tab;
+      item.setAttribute('aria-selected', String(active));
+      item.tabIndex = active ? 0 : -1;
+      const panel = document.getElementById(item.getAttribute('aria-controls'));
+      panel.hidden = !active;
+    });
+    if (moveFocus) tab.focus({ preventScroll: true });
+    if (scrollToTop && tablist.getBoundingClientRect().top <= 1) {
+      const top = document.querySelector('main').getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
+    }
+  }
+
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { activate(tab, false, true); });
+    tab.addEventListener('keydown', function (event) {
+      let next;
+      if (event.key === 'ArrowRight') next = (i + 1) % tabs.length;
+      else if (event.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = tabs.length - 1;
+      else return;
+      event.preventDefault();
+      activate(tabs[next], true, true);
+    });
+  });
+
+  activate(tabs[0], false, false);
+  tablist.hidden = false;
+})();
+</script>
 
 </body>
 </html>
