@@ -21,27 +21,6 @@
     padding: 65px 20px 35px;
   }
 
-  .home-link {
-    display: inline-block;
-    color: #30465c;
-    font-size: clamp(22px, 3.3vw, 27px);
-    font-weight: bold;
-    font-style: normal;
-    line-height: 1.4;
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 5px;
-  }
-
-  .home-link:hover {
-    color: #800020;
-  }
-
-  .home-link:focus-visible {
-    outline: 2px solid #30465c;
-    outline-offset: 4px;
-  }
-
   .ornament {
     font-size: 42px;
     color: #8b7954;
@@ -65,22 +44,39 @@
     margin-top: 12px;
   }
   nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 8px 26px;
     text-align: center;
     border-top: 1px solid #cbbda3;
     border-bottom: 1px solid #cbbda3;
-    padding: 15px;
+    padding: 15px 12px;
   }
 
   nav a {
     display: inline-block;
-    margin: 5px 18px;
+    color: #30465c;
+    font-size: clamp(22px, 3.3vw, 27px);
+    font-weight: bold;
+    line-height: 1.4;
     text-decoration: none;
   }
 
+  nav a:hover {
+    color: #800020;
+  }
+
   nav a[aria-current="page"] {
-    color: #806b51;
+    color: #30465c;
     text-decoration: underline;
     text-underline-offset: 5px;
+    text-decoration-thickness: 1px;
+  }
+
+  @media (max-width: 640px) {
+    nav { gap: 8px 18px; }
   }
 
   .about-copy {
@@ -159,7 +155,6 @@
 <header>
   <div class="ornament">❦</div>
   <h1>Further Reading</h1>
-  <div class="subtitle"><a class="home-link" href="index.html" aria-label="A Gathering of Flowers — Home">A Gathering of Flowers</a></div>
 </header>
 
 <nav aria-label="Main navigation">
