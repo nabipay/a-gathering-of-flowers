@@ -22,6 +22,27 @@
     border-bottom: 1px solid #cbbda3;
   }
 
+  .home-link {
+    display: inline-block;
+    color: #30465c;
+    font-size: clamp(22px, 3.3vw, 27px);
+    font-weight: bold;
+    font-style: normal;
+    line-height: 1.4;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+    text-underline-offset: 5px;
+  }
+
+  .home-link:hover {
+    color: #800020;
+  }
+
+  .home-link:focus-visible {
+    outline: 2px solid #30465c;
+    outline-offset: 4px;
+  }
+
   .ornament {
     font-size: 38px;
     color: #8b7954;
@@ -255,7 +276,7 @@
 <body>
 
 <header>
-  <a href="index.html">A Gathering of Flowers</a>
+  <a class="home-link" href="index.html" aria-label="A Gathering of Flowers — Home">A Gathering of Flowers</a>
 
   <div class="ornament">❦</div>
 
