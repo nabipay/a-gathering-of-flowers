@@ -176,6 +176,55 @@
     font-weight: bold;
   }
 
+  /* The reader can switch between the text and its commentary. */
+  .reading-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px;
+    position: sticky;
+    top: 0;
+    z-index: 5;
+    background: #f5efdf;
+    border-bottom: 1px solid #cbbda3;
+    padding: 12px 0;
+    margin: 0 0 28px;
+  }
+
+  .reading-tabs[hidden],
+  .reading-panel[hidden] { display: none; }
+
+  .reading-tab {
+    font: inherit;
+    font-size: 16px;
+    font-weight: bold;
+    color: #30465c;
+    border: 1px solid transparent;
+    border-radius: 4px;
+    background: transparent;
+    padding: 9px 14px;
+    cursor: pointer;
+  }
+
+  .reading-tab:hover {
+    background: #e8ebdf;
+  }
+
+  .reading-tab[aria-selected="true"] {
+    background: #30465c;
+    color: #faf6eb;
+  }
+
+  .reading-tab:focus-visible {
+    outline: 2px solid #30465c;
+    outline-offset: 3px;
+  }
+
+  @media (max-width: 640px) {
+    .reading-tabs { gap: 4px; padding: 9px 0; }
+    .reading-tab { font-size: 14px; padding: 7px 10px; }
+  }
+
   .source {
     font-size: 16px;
     color: #30465c;
@@ -222,7 +271,14 @@
 </header>
 
 <main>
-  <section class="passage-section">
+  <div class="reading-tabs" role="tablist" aria-label="Reading sections" hidden>
+    <button class="reading-tab" type="button" id="tab-passage" role="tab" aria-controls="panel-passage" aria-selected="true" tabindex="0">The Passage</button>
+    <button class="reading-tab" type="button" id="tab-why" role="tab" aria-controls="panel-why" aria-selected="false" tabindex="-1">Why I Chose It</button>
+    <button class="reading-tab" type="button" id="tab-setting" role="tab" aria-controls="panel-setting" aria-selected="false" tabindex="-1">The Setting</button>
+    <button class="reading-tab" type="button" id="tab-reflections" role="tab" aria-controls="panel-reflections" aria-selected="false" tabindex="-1">Reflections</button>
+  </div>
+
+  <section class="reading-panel passage-section" id="panel-passage" role="tabpanel" aria-labelledby="tab-passage" tabindex="0">
     <h2>The Passage</h2>
 
     <div class="parallel-passage">
@@ -303,7 +359,7 @@
     </p>
   </section>
 
-  <section>
+  <section class="reading-panel" id="panel-why" role="tabpanel" aria-labelledby="tab-why" tabindex="0">
     <h2>Why I Chose This Passage</h2>
 
     <p>On my very first day of Economics 101 at university in Tehran, my professor called me Babak instead of Papak. When I corrected the pronunciation of my name, he responded by quoting Juliet's famous lines about the rose.</p>
@@ -315,7 +371,7 @@
     <p>I can think of no more fitting flower with which to begin this anthology.</p>
   </section>
 
-  <section>
+  <section class="reading-panel" id="panel-setting" role="tabpanel" aria-labelledby="tab-setting" tabindex="0">
     <h2>The Setting</h2>
 
     <p>The play takes place in Verona, Italy, where two prominent families, the Montagues and the Capulets, are entangled in a longstanding and violent feud. Their hatred runs so deep that even an encounter between members of the opposing households can erupt into bloodshed.</p>
@@ -325,7 +381,7 @@
     <p>Later that night, Romeo risks his life by secretly entering the Capulets' orchard, where he overhears Juliet expressing her feelings, unaware of his presence.</p>
   </section>
 
-  <section>
+  <section class="reading-panel" id="panel-reflections" role="tabpanel" aria-labelledby="tab-reflections" tabindex="0">
     <h2>Reflections</h2>
 
     <p>What separates these two young lovers is neither their character nor anything they have done to one another, but simply the families into which they were born.</p>
@@ -335,18 +391,58 @@
     <p>More than four centuries later, Juliet's question remains profoundly relevant. How often do we inherit prejudices and hostilities based on nationality, religion, ethnicity, or family name, rather than judging individuals by their character and actions?</p>
 
     <p>Through the simple image of a rose, Shakespeare challenges us to distinguish between who we are and the labels by which we are known.</p>
-  </section>
 
-  <p class="themes">
+    <p class="themes">
     Themes: Love · Identity · Prejudice · Family
   </p>
-
+  </section>
 </main>
 
 <footer>
   <div class="ornament">❦</div>
   <a href="index.html">Return to the garden</a>
 </footer>
+
+<script>
+(function () {
+  const tablist = document.querySelector('.reading-tabs');
+  if (!tablist) return;
+  const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+  if (!tabs.length) return;
+
+  function activate(tab, moveFocus, scrollToTop) {
+    tabs.forEach(function (item) {
+      const active = item === tab;
+      item.setAttribute('aria-selected', String(active));
+      item.tabIndex = active ? 0 : -1;
+      const panel = document.getElementById(item.getAttribute('aria-controls'));
+      panel.hidden = !active;
+    });
+    if (moveFocus) tab.focus({ preventScroll: true });
+    if (scrollToTop && tablist.getBoundingClientRect().top <= 1) {
+      const top = document.querySelector('main').getBoundingClientRect().top + window.scrollY;
+      window.scrollTo({ top: Math.max(0, top), behavior: 'auto' });
+    }
+  }
+
+  tabs.forEach(function (tab, i) {
+    tab.addEventListener('click', function () { activate(tab, false, true); });
+    tab.addEventListener('keydown', function (event) {
+      let next;
+      if (event.key === 'ArrowRight') next = (i + 1) % tabs.length;
+      else if (event.key === 'ArrowLeft') next = (i - 1 + tabs.length) % tabs.length;
+      else if (event.key === 'Home') next = 0;
+      else if (event.key === 'End') next = tabs.length - 1;
+      else return;
+      event.preventDefault();
+      activate(tabs[next], true, true);
+    });
+  });
+
+  activate(tabs[0], false, false);
+  tablist.hidden = false;
+})();
+</script>
 
 </body>
 </html>
