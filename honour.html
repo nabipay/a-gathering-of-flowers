@@ -93,6 +93,28 @@
     border: 1px solid #cbbda3;
   }
 
+  /* A quiet flowering vine frames the parallel text. */
+  .parallel-passage::before,
+  .parallel-passage::after {
+    content: "";
+    display: block;
+    height: 38px;
+    background-color: #faf6eb;
+    background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20160%2038%22%3E%3Cpath%20d%3D%22M0%2025%20C27%2025%2029%2012%2055%2012%20S92%2025%20120%2025%20S145%2025%20160%2025%22%20fill%3D%22none%22%20stroke%3D%22%23738363%22%20stroke-width%3D%221.15%22%20stroke-linecap%3D%22round%22%2F%3E%3Cpath%20d%3D%22M19%2023%20Q18%208%208%2012%20Q9%2020%2019%2023%20M31%2018%20Q36%2030%2048%2028%20Q44%2020%2031%2018%20M77%2015%20Q70%202%2061%204%20Q62%2012%2077%2015%20M91%2020%20Q98%209%20109%2012%20Q104%2020%2091%2020%20M125%2025%20Q132%2011%20144%2014%20Q141%2023%20125%2025%20M144%2025%20Q145%2034%20155%2033%20Q152%2027%20144%2025%22%20fill%3D%22%2395a184%22%2F%3E%3Cg%20transform%3D%22translate(55%2011)%22%20fill%3D%22%23a46473%22%3E%3Cellipse%20cy%3D%22-4%22%20rx%3D%223%22%20ry%3D%225%22%2F%3E%3Cellipse%20cy%3D%22-4%22%20rx%3D%223%22%20ry%3D%225%22%20transform%3D%22rotate(72)%22%2F%3E%3Cellipse%20cy%3D%22-4%22%20rx%3D%223%22%20ry%3D%225%22%20transform%3D%22rotate(144)%22%2F%3E%3Cellipse%20cy%3D%22-4%22%20rx%3D%223%22%20ry%3D%225%22%20transform%3D%22rotate(216)%22%2F%3E%3Cellipse%20cy%3D%22-4%22%20rx%3D%223%22%20ry%3D%225%22%20transform%3D%22rotate(288)%22%2F%3E%3Ccircle%20r%3D%222.2%22%20fill%3D%22%23c5a168%22%2F%3E%3C%2Fg%3E%3Cg%20transform%3D%22translate(116%2025)%20scale(.83)%22%20fill%3D%22%23a46473%22%3E%3Cellipse%20cy%3D%22-4%22%20rx%3D%223%22%20ry%3D%225%22%2F%3E%3Cellipse%20cy%3D%22-4%22%20rx%3D%223%22%20ry%3D%225%22%20transform%3D%22rotate(72)%22%2F%3E%3Cellipse%20cy%3D%22-4%22%20rx%3D%223%22%20ry%3D%225%22%20transform%3D%22rotate(144)%22%2F%3E%3Cellipse%20cy%3D%22-4%22%20rx%3D%223%22%20ry%3D%225%22%20transform%3D%22rotate(216)%22%2F%3E%3Cellipse%20cy%3D%22-4%22%20rx%3D%223%22%20ry%3D%225%22%20transform%3D%22rotate(288)%22%2F%3E%3Ccircle%20r%3D%222.2%22%20fill%3D%22%23c5a168%22%2F%3E%3C%2Fg%3E%3C%2Fsvg%3E");
+    background-repeat: repeat-x;
+    background-size: 160px 38px;
+    background-position: center;
+  }
+
+  .parallel-passage::before {
+    border-bottom: 1px solid #cbbda3;
+  }
+
+  .parallel-passage::after {
+    border-bottom: 1px solid #cbbda3;
+    transform: rotate(180deg);
+  }
+
   .parallel-pair {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
