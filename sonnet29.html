@@ -273,13 +273,30 @@
     border-top: 1px solid #cbbda3;
     color: #806b51;
   }
+
+  /* Illustrated Home link */
+  .home-link {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+    color: #30465c;
+    font-size: 16px;
+    text-decoration: none;
+    padding: 4px 10px;
+    transition: color .18s ease;
+  }
+  .home-link .nav-icon { width: 34px; height: 34px; display: block; }
+  .home-link:hover, .home-link:focus-visible { color: #886525; }
+  .home-link:focus-visible { outline-color: #886525; }
+  @media (prefers-reduced-motion: reduce) { .home-link { transition: none; } }
 </style>
 </head>
 
 <body>
 
 <header>
-  <a class="home-link" href="index.html">Home</a>
+  <a class="home-link" href="index.html"><svg class="nav-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M3 11.5 12 3l9 8.5M5.5 10v10h13V10M10 20v-6h4v6"/></svg><span class="nav-label">Home</span></a>
 
   <div class="ornament">❦</div>
 
